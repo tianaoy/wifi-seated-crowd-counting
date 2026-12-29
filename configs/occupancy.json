@@ -1,0 +1,37 @@
+{
+  "head_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "count_seeds_by_index": [
+    42,
+    123,
+    456,
+    789,
+    1024
+  ],
+  "head": {
+    "hidden_dim": 128,
+    "dropout": 0.1,
+    "long_dim": 32,
+    "short_control": "Zero long features; same parameter shapes and initial tensors"
+  },
+  "training": {
+    "epochs": 60,
+    "steps_per_epoch": 32,
+    "batch_size": 9,
+    "sampling": "One window per room/count cell; uniform recording then window",
+    "count_loss_weight": 1.0,
+    "early_stopping": false,
+    "precision": "float32",
+    "feature_augmentation": "Head dropout only"
+  },
+  "optimizer": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 5.0
+  }
+}

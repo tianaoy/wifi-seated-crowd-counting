@@ -1,0 +1,9 @@
+name: seated-count-replay
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.18
+  - numpy=2.2.6
+  - matplotlib-base=3.10.6
+  - pillow=11.3.0
+  - h5py=3.12.1

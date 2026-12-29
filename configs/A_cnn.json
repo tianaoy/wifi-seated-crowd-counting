@@ -1,0 +1,14 @@
+{
+  "batch_size": 16,
+  "epochs": 100,
+  "warmup_epochs": 20,
+  "lr": 5e-05,
+  "weight_decay": 0.05,
+  "model": "cnn_no_transformer",
+  "num_classes": 33,
+  "embed_dim": 256,
+  "pool_type": "avg",
+  "label_smoothing": 0.1,
+  "ordinal_alpha": 0.5,
+  "class_balanced_power": 0.5
+}

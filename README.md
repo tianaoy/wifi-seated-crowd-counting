@@ -4,6 +4,15 @@ This package supports *Counting Seated Crowds With Wi-Fi: Antenna Differences an
 
 This repository contains source code, model configurations and experiment documentation. Recordings, split manifests, predictions, signal summaries and trained weights are held separately. You can check the implementation using synthetic inputs. Reproducing manuscript values requires the original evaluation inputs.
 
+## Reported results
+
+The two files below contain aggregate values at manuscript precision. They let readers look up the reported comparisons without access to the recordings. Independent recalculation still requires the evaluation inputs listed in the [experiment guide](docs/experiments.md).
+
+- The [table summary for Tables IV–XVII](docs/reported_tables.csv) contains 546 numerical entries. Each row identifies the table, condition and measure.
+- The [interval summary](docs/reported_intervals.csv) contains 80 occurrences, including repeated references in the text. Each row gives the comparison, count range, weighting, sampling unit, seed, number of draws and 95% endpoints.
+
+See the [split summary and key to the tables](docs/experiments.md#counting) for the recording counts, window totals and abbreviations. [Citation details](CITATION.md) identify the two papers and their shared results.
+
 ## Check the code without recordings
 
 Run from the repository root. The environment includes NumPy, plotting and recording I/O.
@@ -15,6 +24,10 @@ python verify.py
 ```
 
 Three CPU tests check the window clock, probability validation and paired bootstrap draws. Four tests that need the paper inputs are skipped on a fresh clone. To check model shapes, losses and gradients with synthetic inputs, install PyTorch and torchvision as described in the [experiment guide](docs/experiments.md) and run `python check_models.py`.
+
+### Run the synthetic counting example
+
+With PyTorch and torchvision installed, run `python synthetic_demo.py` on CPU. It creates four temporary HDF5 recordings from random numbers, extracts one window per recording, updates a BiGRU once and computes MAE on two separate synthetic recordings. No pretrained weights or downloads are needed. The labels are arbitrary and the printed values only test the implementation.
 
 ## Recalculate the paper results with separate inputs
 

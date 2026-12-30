@@ -10,6 +10,8 @@ splits/
 *.npz
 *.npy
 *.csv
+!docs/reported_tables.csv
+!docs/reported_intervals.csv
 *.parquet
 *.mat
 *.ckpt

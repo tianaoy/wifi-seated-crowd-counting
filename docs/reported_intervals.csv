@@ -1,0 +1,81 @@
+location,deployment,comparison,counts,aggregation,unit,seed,draws,lower,upper
+Table IV,A,CNN,all,window,recording,20260825,20000,0.437,2.154
+Table IV,A,Transformer,all,window,recording,20260825,20000,0.291,1.211
+Table IV,A,BiGRU,all,window,recording,20260825,20000,0.348,1.136
+Table IV,B,CNN,all,window,recording,20260825,20000,0.227,0.866
+Table IV,B,Transformer,all,window,recording,20260825,20000,0.362,1.156
+Table IV,B,BiGRU,all,window,recording,20260825,20000,0.371,1.134
+V-B1,A,CNN - Transformer,all,window,recording,20260820,20000,0.025,1.017
+V-B1,A,CNN - BiGRU,all,window,recording,20260820,20000,-0.017,1.070
+V-B1,A,Transformer - BiGRU,all,window,recording,20260820,20000,-0.114,0.104
+V-B1,B,CNN - Transformer,all,window,recording,20260820,20000,-0.540,0.094
+V-B1,B,CNN - BiGRU,all,window,recording,20260820,20000,-0.571,0.149
+V-B1,B,Transformer - BiGRU,all,window,recording,20260820,20000,-0.147,0.175
+V-C1,A,separate - raw mean,all,window,recording,20260825,20000,-1.657,-0.108
+V-C1,B,separate - raw mean,all,window,recording,20260825,20000,-0.208,0.217
+V-C2,A,separate - raw mean,all,macro,recording,20260825,20000,-1.606,-0.096
+V-C2,A,separate - raw mean,2-33,window,recording,20260825,20000,-0.993,-0.043
+V-C2,A,separate - raw mean,2-33,macro,recording,20260825,20000,-1.017,-0.033
+V-C2,A,separate - raw mean,2-31,window,recording,20260825,20000,-0.270,0.032
+V-C2,A,representation by initialization,all,window,recording,20260825,20000,0.003,2.740
+V-C2,A,representation by initialization,2-33,window,recording,20260825,20000,-0.036,1.210
+Table V,A,Transformer scratch: separate - raw mean,all,window,recording,20260825,20000,-2.782,-0.047
+Table V,A,Transformer joint: separate - raw mean,all,window,recording,20260825,20000,-0.794,-0.073
+Table V,A,BiGRU scratch: separate - raw mean,all,window,recording,20260825,20000,-3.271,-0.162
+Table V,A,BiGRU joint: separate - raw mean,all,window,recording,20260825,20000,-0.468,0.345
+Table V,B,Transformer scratch: separate - raw mean,all,window,recording,20260825,20000,-0.302,0.146
+Table V,B,Transformer joint: separate - raw mean,all,window,recording,20260825,20000,-0.183,0.264
+Table V,B,BiGRU scratch: separate - raw mean,all,window,recording,20260825,20000,-0.149,0.345
+Table V,B,BiGRU joint: separate - raw mean,all,window,recording,20260825,20000,-0.340,0.215
+Table VI,A,separate - raw mean,all,window,recording,20260825,20000,-1.657,-0.108
+Table VI,A,joint - scratch,all,window,recording,20260825,20000,-1.321,0.002
+Table VI,A,BiGRU joint - count labels,all,window,recording,20260825,20000,0.000,0.148
+Table VI,B,separate - raw mean,all,window,recording,20260825,20000,-0.208,0.217
+Table VI,B,joint - scratch,all,window,recording,20260825,20000,-0.259,-0.004
+Table VI,B,BiGRU joint - count labels,all,window,recording,20260825,20000,-0.406,-0.071
+V-C3,A,G R none - full,all,window,recording,20261015,20000,0.045,1.889
+V-C3,A,T R none - full,all,window,recording,20261015,20000,0.006,0.558
+V-C3,A,G R full - none,2-33,window,recording,20261015,20000,-0.335,-0.007
+V-C3,A,T R full - none,2-33,window,recording,20261015,20000,-0.498,0.023
+V-C3,A,G R full - none,2-33,macro,recording,20261015,20000,-0.338,0.005
+V-C3,A,T R full - none,2-33,macro,recording,20261015,20000,-0.520,0.027
+V-D1,A,joint - scratch,all,macro,recording,20260825,20000,-1.274,-0.002
+V-D1,A,joint - scratch,2-33,window,recording,20260825,20000,-0.618,0.022
+Table XI,A,G R full - none,all,window,recording,20261015,20000,-1.889,-0.045
+Table XI,A,G D full - none,all,window,recording,20261015,20000,-0.352,0.026
+Table XI,A,G F full - none,all,window,recording,20261015,20000,-0.225,0.263
+Table XI,A,G J full - none,all,window,recording,20261015,20000,-0.186,0.068
+Table XI,A,T R full - none,all,window,recording,20261015,20000,-0.558,-0.006
+Table XI,A,T D full - none,all,window,recording,20261015,20000,-0.263,0.106
+Table XI,A,T F full - none,all,window,recording,20261015,20000,-0.259,0.119
+Table XI,A,T J full - none,all,window,recording,20261015,20000,-0.467,0.009
+Table XI,B,G R full - none,all,window,recording,20261015,20000,-0.168,0.419
+Table XI,B,G D full - none,all,window,recording,20261015,20000,-0.293,0.271
+Table XI,B,G F full - none,all,window,recording,20261015,20000,-0.795,-0.017
+Table XI,B,G J full - none,all,window,recording,20261015,20000,-0.470,0.107
+Table XI,B,T R full - none,all,window,recording,20261015,20000,-0.135,0.343
+Table XI,B,T D full - none,all,window,recording,20261015,20000,-0.208,0.356
+Table XI,B,T F full - none,all,window,recording,20261015,20000,-0.667,0.012
+Table XI,B,T J full - none,all,window,recording,20261015,20000,-0.510,0.098
+V-E1,B,G F full - none,all,window,recording,20261015,20000,-0.795,-0.017
+V-E2,B,G full F - D,1-16 except 8,two-fold macro,paired count,20261015,20000,-0.211,-0.019
+V-E2,B,T full F - D,1-16 except 8,two-fold macro,paired count,20261015,20000,-0.344,-0.008
+Table XIV,A,Transformer rectangular - square,all,window,recording,20260825,20000,-0.477,-0.034
+Table XIV,B,Transformer rectangular - square,all,window,recording,20260825,20000,-0.343,0.054
+Table XIV,A,BiGRU rectangular - square,all,window,recording,20260825,20000,-0.263,0.035
+Table XIV,B,BiGRU rectangular - square,all,window,recording,20260825,20000,-0.476,0.099
+Table XV,A,sampler on - off,all,window,recording,20260825,20000,-0.078,0.006
+Table XV,A,ordinal on - off,all,window,recording,20260825,20000,-0.160,-0.003
+Table XV,A,masking on - off,all,window,recording,20260825,20000,-0.237,0.060
+Table XV,A,ordinal by masking,all,window,recording,20260825,20000,0.023,0.509
+Table XV,B,sampler on - off,all,window,recording,20260825,20000,-0.046,0.057
+Table XV,B,ordinal on - off,all,window,recording,20260825,20000,-0.384,0.072
+Table XV,B,masking on - off,all,window,recording,20260825,20000,-0.320,0.087
+V-F1,A,MLP - reference BiGRU,all,window,recording,20260825,20000,-0.424,0.004
+V-F1,A,MLP - reference BiGRU,2-33,window,recording,20260825,20000,-0.104,0.015
+V-F1,A,matched BiGRU - Transformer,all,window,recording,20260825,20000,-0.389,0.077
+V-F1,B,matched BiGRU - Transformer,all,window,recording,20260825,20000,-0.053,0.085
+V-F1,A,Gm permutation_1 - original,2-33,member macro,recording,20261016,20000,-0.033,0.126
+V-F1,A,Gm permutation_2 - original,2-33,member macro,recording,20261016,20000,-0.082,0.143
+V-F3,A,ordinal by masking,all,window,recording,20260825,20000,0.023,0.509
+V-F4,B,scratch BiGRU - random CNN without jitter,all,window,recording,20260909,20000,-0.119,0.297

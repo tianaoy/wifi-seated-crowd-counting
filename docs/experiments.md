@@ -11,7 +11,27 @@ The following input descriptions refer to manuscript V6.3. The repository includ
 
 ## Counting
 
-Each public recording key refers to a single source file. The `count` field gives the number of people. `splits/windows.csv` gives zero-based, half-open packet bounds both within a segment and within the file. Each recording has one deployment and one purpose. Short independent test recordings are held out. The conference-room test source at eight people uses only the designated final 60 seconds after trimming. Its other segments are excluded.
+The main fits reserve monitoring windows within the training recordings. Test windows come from separate recordings. The window counts below include overlap and should not be interpreted as numbers of independent observations.
+
+| Deployment | People | Training recordings | Update windows | Monitor windows | Test recordings | Test windows |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Hall (A) | 1–33 | 33 | 2,336 | 429 | 33 | 487 |
+| Conference room (B) | 1–16 | 31 | 2,777 | 403 | 16 | 302 |
+
+In the two conference-room development folds, 16 complete recordings supply the training windows and 15 supply validation windows in each fold. The training totals of 1,510 and 1,792 each include 208 windows reserved for monitoring during the main fits. Both folds include the same 122 eight-person windows for training. Counting those windows once gives 3,180 distinct windows, equal to 2,777 update windows plus 403 monitoring windows in the final fit.
+
+### Reading the reported values
+
+Counting MAE is measured in people. The suffix `pct` marks percentages. For each difference, subtract the second condition from the first. In the interval file, `window` gives equal weight to windows and `macro` gives equal weight to recordings. The two-fold comparisons pair the folds by count. Reported differences were calculated before rounding.
+
+- Tables IV–VI use `teacher` for joint initialization. In Table VI, `representation` compares separate magnitudes with the raw mean, `initialization` compares joint initialization with scratch, and `count_labels` compares joint initialization with count-label pretraining for the BiGRU.
+- Table X uses `I`, `G` and `T` for the CNN, BiGRU and Transformer teachers. Table XI compares the full normalized magnitude difference with its removal. Table XII gives fold averages.
+- Table XV uses three bits in the order sampler, ordinal supervision and masking. Table XVI uses `p` for ImageNet initialization and `c` for color jitter. A value of 1 enables a component.
+- Table XVII identifies the counter by deployment and model, then gives the history in seconds and the pooling rule. The room 2 counts use 37 one-person decisions and 19 empty-room decisions.
+
+### Input conventions
+
+Each recording key refers to a single source file. The `count` field gives the number of people. `splits/windows.csv` gives zero-based, half-open packet bounds both within a segment and within the file. Each recording has one deployment and one purpose. Short independent test recordings are held out. The conference-room test source at eight people uses only the designated final 60 seconds after trimming. Its other segments are excluded.
 
 For fitting, the last 60 seconds of each retained training recording are reserved for monitoring. Time boundaries fall on discrete packets. An 8 s window starts every 4 s as long as its nominal end fits within the available timestamps. A packet at the end time is included. The two development folds use complete recordings and hence include the monitor segments. The sole eight-person training source is shared by both training folds. Each validation fold contains 15 other counts. `development.csv` retains the best epoch and validation error per fold and training seed. The lower median gives 48 CNN epochs and 49 encoder epochs. Hall schedules use 100 epochs.
 
@@ -19,7 +39,7 @@ In `results/conditions.json` each condition refers to one array file. Identical 
 
 - `G` and `T` denote BiGRU and Transformer. `R`, `D`, `F`, `J` denote scratch, label, feature and joint initialization. Table IX additionally includes probability-only initialization (L) and balanced gradients (B).
 - `raw_mean` averages magnitudes before normalization. `none` averages the normalized channels. `mean_only` retains the temporal mean of the half-difference and `temporal_only` retains the residual. `full` retains both.
-- The three recipe bits control the square-root sampler, ordinal target and masking in that order. All enabled corresponds to the reference BiGRU. The CNN factors `p` and `c` indicate ImageNet initialization and color jitter.
+- With all three training components enabled, Table XV uses the reference BiGRU.
 - For Table VIII average recordings at each count, then weight counts equally. For Table X average the per-recording absolute errors at counts 2–33 for each seed and teacher pairing. Those inputs support error summaries only.
 
 ## Intervals

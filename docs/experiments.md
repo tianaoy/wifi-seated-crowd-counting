@@ -1,6 +1,6 @@
 # Inputs, estimation and training
 
-The following input descriptions refer to manuscript V6.3. The repository includes the model configurations in `configs/`. The evaluation and training inputs listed below are held separately.
+These inputs underlie the journal results summarized in release v1.0.0. The repository includes the model configurations in `configs/`. The evaluation and training inputs listed below are held separately.
 
 | Task | Required inputs beyond the repository |
 | --- | --- |
@@ -22,12 +22,31 @@ In the two conference-room development folds, 16 complete recordings supply the 
 
 ### Reading the reported values
 
-Counting MAE is measured in people. The suffix `pct` marks percentages. For each difference, subtract the second condition from the first. In the interval file, `window` gives equal weight to windows and `macro` gives equal weight to recordings. The two-fold comparisons pair the folds by count. Reported differences were calculated before rounding.
+Counting MAE is measured in people. The suffix `pct` marks percentages. Table VIII uses the units listed below for its original condition keys. For each difference, subtract the second condition from the first. In the interval file, `window` gives equal weight to windows and `macro` gives equal weight to recordings. The two-fold comparisons pair the folds by count. Reported differences were calculated before rounding.
 
 - Tables IV–VI use `teacher` for joint initialization. In Table VI, `representation` compares separate magnitudes with the raw mean, `initialization` compares joint initialization with scratch, and `count_labels` compares joint initialization with count-label pretraining for the BiGRU.
+- Table VIII gives equal weight to each count in the indicated range. For each condition the four measures identify the deployment and partition.
+
+  | Table VIII condition | Unit | People |
+  | --- | --- | --- |
+  | `mean_shape_rms_db` | dB | 2–16 |
+  | `complex_scalar_residual` | % | 2–16 |
+  | `second_mode_fraction` | % | 1–16 |
+  | `removed_temporal_fraction` | % | 1–16 |
+
+- In Table IX, `B` in the condition column denotes joint initialization with gradient balancing. A prefix of `B_` in the measure column denotes the conference room.
 - Table X uses `I`, `G` and `T` for the CNN, BiGRU and Transformer teachers. Table XI compares the full normalized magnitude difference with its removal. Table XII gives fold averages.
 - Table XV uses three bits in the order sampler, ordinal supervision and masking. Table XVI uses `p` for ImageNet initialization and `c` for color jitter. A value of 1 enables a component.
 - Table XVII identifies the counter by deployment and model, then gives the history in seconds and the pooling rule. The room 2 counts use 37 one-person decisions and 19 empty-room decisions.
+
+### Reading the intervals
+
+The `estimate` column gives the MAE or signed MAE contrast in people, using the same estimator as the interval. Table IV gives an MAE for each system. The remaining entries are differences or interactions. A repeated interval has a separate row for each occurrence. The `unit` column identifies what is resampled, independently of the weighting used for MAE.
+
+- `member macro` averages recording-level MAEs with equal recording weights for each seed, then averages over seeds.
+- `two-fold macro` averages the two held-out recording errors at each count and gives equal weight to the 15 shared validation counts. For `paired count`, each bootstrap draw resamples those counts with replacement using the same indices across compared methods.
+- `Gm` is the matched BiGRU frequency module. The two permutation rows measure the change from its unpermuted scratch-trained version.
+- In Section V-D1 the full-range estimates use equal recording weights. The estimates after excluding the one-person recording use equal window weights. Comparisons that isolate the effect of exclusion require a common weighting rule.
 
 ### Input conventions
 

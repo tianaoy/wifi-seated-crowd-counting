@@ -4,7 +4,7 @@ For the counting and occupancy methods, cite the journal manuscript. For the con
 
 ## Journal manuscript
 
-Aoyang Tian, Weiyang Zhou, Wenkun Wen, Weike Li, Peiran Wu, Miaona Huang, and Minghua Xia. *Counting Seated Crowds With Wi-Fi: Antenna Differences and Feature Transfer*. Manuscript version 6.3.
+Aoyang Tian, Weiyang Zhou, Wenkun Wen, Weike Li, Peiran Wu, Miaona Huang, and Minghua Xia. *Counting Seated Crowds With Wi-Fi: Antenna Differences and Feature Transfer*. Journal manuscript corresponding to the results in software release v1.0.0.
 
 ## Conference paper
 

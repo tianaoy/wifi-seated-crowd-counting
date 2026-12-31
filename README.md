@@ -4,12 +4,16 @@ This package supports *Counting Seated Crowds With Wi-Fi: Antenna Differences an
 
 This repository contains source code, model configurations and experiment documentation. Recordings, split manifests, predictions, signal summaries and trained weights are held separately. You can check the implementation using synthetic inputs. Reproducing manuscript values requires the original evaluation inputs.
 
+## Access and license
+
+The [MIT License](LICENSE) applies to the software and accompanying documentation. Recordings, split manifests, prediction arrays and trained weights are outside this release. There is currently no public download or approved request process for these inputs. Any future access instructions will be posted here.
+
 ## Reported results
 
 The two files below contain aggregate values at manuscript precision. They let readers look up the reported comparisons without access to the recordings. Independent recalculation still requires the evaluation inputs listed in the [experiment guide](docs/experiments.md).
 
 - The [table summary for Tables IV–XVII](docs/reported_tables.csv) contains 546 numerical entries. Each row identifies the table, condition and measure.
-- The [interval summary](docs/reported_intervals.csv) contains 80 occurrences, including repeated references in the text. Each row gives the comparison, count range, weighting, sampling unit, seed, number of draws and 95% endpoints.
+- The [interval summary](docs/reported_intervals.csv) contains 80 occurrences, including repeated references in the text. Each row gives the estimate, comparison, count range, weighting, sampling unit, seed, number of draws and 95% endpoints.
 
 See the [split summary and key to the tables](docs/experiments.md#counting) for the recording counts, window totals and abbreviations. [Citation details](CITATION.md) identify the two papers and their shared results.
 
